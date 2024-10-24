@@ -9,5 +9,20 @@ public class Task02Main {
         // - направить стандартный вывод программы в файл output.test
         // - запустить программу
         // - и сравнить получившийся файл output.test с expected.test
+        changeFormat();
+    }
+
+    public static void changeFormat() throws IOException {
+        int current = System.in.read();
+        int next;
+
+        while(current != -1){
+            next = System.in.read();
+            if (!(current == 13 && next == 10)){
+                System.out.write(current);
+            }
+            current = next;
+        }
+        System.out.flush();
     }
 }
