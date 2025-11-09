@@ -1,7 +1,6 @@
 package com.example.task03;
 
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.charset.Charset;
 
 public class Task03Main {
@@ -16,6 +15,19 @@ public class Task03Main {
 
     public static String readAsString(InputStream inputStream, Charset charset) throws IOException {
         // your implementation here
-        return "";
+
+        if (inputStream == null || charset == null) {
+            throw new IllegalArgumentException();
+        }
+
+        InputStreamReader reader = new InputStreamReader(inputStream, charset);
+        BufferedReader bufferedReader = new BufferedReader(reader);
+        StringBuilder result = new StringBuilder();
+        String currentLine;
+
+        while ((currentLine = bufferedReader.readLine()) != null) {
+            result.append(currentLine);
+        }
+        return result.toString();
     }
 }
