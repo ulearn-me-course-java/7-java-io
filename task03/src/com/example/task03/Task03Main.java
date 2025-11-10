@@ -6,7 +6,7 @@ import java.nio.charset.Charset;
 
 public class Task03Main {
     public static void main(String[] args) throws IOException {
-        //здесь вы можете вручную протестировать ваше решение, вызывая реализуемый метод и смотря результат
+        // здесь вы можете вручную протестировать ваше решение, вызывая реализуемый метод и смотря результат
         // например вот так:
 
         /*
@@ -15,7 +15,18 @@ public class Task03Main {
     }
 
     public static String readAsString(InputStream inputStream, Charset charset) throws IOException {
-        // your implementation here
-        return "";
+        if (inputStream == null) {
+            throw new IllegalArgumentException("InputStream cannot be null");
+        }
+
+        byte[] buffer = new byte[1024];
+        StringBuilder stringBuilder = new StringBuilder();
+        int bytesRead;
+
+        while ((bytesRead = inputStream.read(buffer)) != -1) {
+            stringBuilder.append(new String(buffer, 0, bytesRead, charset));
+        }
+
+        return stringBuilder.toString();
     }
 }
