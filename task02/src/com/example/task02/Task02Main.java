@@ -1,5 +1,10 @@
 package com.example.task02;
 
+import java.io.FileOutputStream;
+import java.io.PrintStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.*;
 import java.io.IOException;
 
 public class Task02Main {
@@ -9,5 +14,16 @@ public class Task02Main {
         // - направить стандартный вывод программы в файл output.test
         // - запустить программу
         // - и сравнить получившийся файл output.test с expected.test
+
+        int cur = System.in.read();
+        int next;
+        while(cur > -1){
+            next = System.in.read();
+            if(cur != 13 || next != 10){
+                System.out.write(cur);
+            }
+            cur = next;
+        }
+        System.out.flush();
     }
 }
